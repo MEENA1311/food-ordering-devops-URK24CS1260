@@ -1,0 +1,4 @@
+<?php $title='TastyGo | Home'; require 'header.php'; ?>
+<section class="hero"><div><small>GOOD FOOD, GOOD MOOD</small><h1>Your favourite food,<br><em>delivered fresh.</em></h1><p>Discover restaurants, choose your meal and get it delivered to your door.</p><a class="btn" href="restaurants.php">Explore restaurants</a></div><div class="heroemoji">🍔 🍕 🥗</div></section>
+<h2>How it works</h2><section class="grid four"><?php foreach([['🔎','Discover','Browse restaurants and menus.'],['🛒','Add to cart','Choose dishes and quantities.'],['💳','Place order','Confirm address and payment.'],['🛵','Track delivery','Follow every order update.']] as $f): ?><article class="card"><big><?= $f[0] ?></big><h3><?= $f[1] ?></h3><p><?= $f[2] ?></p></article><?php endforeach; ?></section>
+<?php require 'footer.php'; ?>
