@@ -1,8 +1,26 @@
 from flask import Flask,request,jsonify
 import sqlite3,os
-app=Flask(__name__); DB=os.getenv("DB_PATH",os.path.join(os.path.dirname(__file__),"data","delivery.db")); ALLOWED=["Placed","Preparing","Out for delivery","Delivered"]
-def conn(): c=sqlite3.connect(DB); c.row_factory=sqlite3.Row; return c
-with conn() as c: c.execute("CREATE TABLE IF NOT EXISTS deliveries(order_id INTEGER PRIMARY KEY,status TEXT,delivery_partner TEXT)")
+app=Flask(__name__);
+# Create database folder if it does not exist
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+DB = DATA_DIR / "delivery.db"
+
+def conn():
+    c = sqlite3.connect(str(DB))
+    c.row_factory = sqlite3.Row
+    return c
+
+with conn() as c:
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS deliveries (
+            order_id INTEGER PRIMARY KEY,
+            status TEXT,
+            delivery_partner TEXT
+        )
+    """)
 @app.get("/health")
 def health(): return {"service":"delivery-service","status":"ok"}
 @app.get("/deliveries/<int:oid>")
