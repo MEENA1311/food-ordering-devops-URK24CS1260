@@ -1,11 +1,15 @@
-import os, requests
+import os
+import requests
 from flask import Flask, render_template, request, redirect, url_for, flash, session
-app=Flask(__name__); app.secret_key=os.getenv("SECRET_KEY","change-this-demo-key")
-USERS=os.getenv("USER_SERVICE_URL","http://127.0.0.1:5001")
-CATALOG=os.getenv("CATALOG_SERVICE_URL","http://127.0.0.1:5002")
-ORDERS=os.getenv("ORDER_SERVICE_URL","http://127.0.0.1:5003")
-PAYMENTS=os.getenv("PAYMENT_SERVICE_URL","http://127.0.0.1:5004")
-DELIVERY=os.getenv("DELIVERY_SERVICE_URL","http://127.0.0.1:5005")
+
+app = Flask(__name__)
+app.secret_key = os.environ["5411c3e73366b6719fb2a044e3c61a00999557dba44ed0b9d669ae1a9ad7844e"]
+
+USERS = os.environ["https://food-user-service.onrender.com"].rstrip("/")
+CATALOG = os.environ["https://food-catlog-service.onrender.com"].rstrip("/")
+ORDERS = os.environ["https://food-order-service-pcbp.onrender.com"].rstrip("/")
+PAYMENTS = os.environ["https://food-payment-service.onrender.com"].rstrip("/")
+DELIVERY = os.environ["https://food-delivery-service-aq3a.onrender.com"].rstrip("/")
 def get(url):
     r=requests.get(url,timeout=8); r.raise_for_status(); return r.json()
 def post(url,data):
