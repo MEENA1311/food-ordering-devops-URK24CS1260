@@ -1,1 +1,0 @@
-</main><footer>TastyGo · Food ordering made simple</footer></body></html>
