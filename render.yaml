@@ -1,0 +1,140 @@
+services:
+  - type: web
+    name: food-api-gateway
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: food_ordering_microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn api_gateway.app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: USER_SERVICE_URL
+        fromService:
+          type: web
+          name: food-user-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RESTAURANT_SERVICE_URL
+        fromService:
+          type: web
+          name: User-Service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: MENU_SERVICE_URL
+        fromService:
+          type: web
+          name: food-catlog-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: CART_SERVICE_URL
+        fromService:
+          type: web
+          name: food-cart-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ORDER_SERVICE_URL
+        fromService:
+          type: web
+          name: food-order-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PAYMENT_SERVICE_URL
+        fromService:
+          type: web
+          name: food-payment-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: TRACKING_SERVICE_URL
+        fromService:
+          type: web
+          name: food-tracking-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DELIVERY_SERVICE_URL
+        fromService:
+          type: web
+          name: food-delivery-service
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: food-user-service
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: food_ordering_microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn user_service.app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+
+  - type: web
+    name: User-Service
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: food_ordering_microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn restaurant_service.app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+
+  - type: web
+    name: food-catlog-service
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: food_ordering_microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn menu_service.app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+
+  - type: web
+    name: food-cart-service
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: food_ordering_microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn cart_service.app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+
+  - type: web
+    name: food-order-service
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: food_ordering_microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn order_service.app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+
+  - type: web
+    name: food-payment-service
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: food_ordering_microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn payment_service.app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+
+  - type: web
+    name: food-tracking-service
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: food_ordering_microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn tracking_service.app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+
+  - type: web
+    name: food-delivery-service
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: food_ordering_microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn delivery_service.app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
